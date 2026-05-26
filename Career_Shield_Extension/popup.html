@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Career Shield</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 380px;
+      min-height: 200px;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, rgba(15, 76, 129, 0.8), rgba(118, 75, 162, 0.8));
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(77, 166, 255, 0.3);
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #4da6ff, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: #b0c4de;
+      margin-top: 4px;
+    }
+
+    /* Content */
+    .content {
+      padding: 16px;
+    }
+
+    /* Textarea */
+    textarea {
+      width: 100%;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(100, 149, 237, 0.5);
+      border-radius: 10px;
+      color: white;
+      padding: 10px;
+      font-size: 12px;
+      resize: none;
+      outline: none;
+    }
+
+    textarea::placeholder {
+      color: #8899bb;
+    }
+
+    textarea:focus {
+      border-color: #4da6ff;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-grab {
+      background: linear-gradient(135deg, #4da6ff, #1976d2);
+      color: white;
+    }
+
+    .btn-analyze {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    /* Result */
+    .result {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 14px;
+      display: none;
+    }
+
+    .result-fake {
+      background: linear-gradient(135deg, #2d0a0a, #1a0505);
+      border: 1px solid #ff4b4b;
+      animation: pulse 2s infinite;
+    }
+
+    .result-real {
+      background: linear-gradient(135deg, #0a2d0a, #051a05);
+      border: 1px solid #21c354;
+      animation: pulse-green 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(255, 75, 75, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 20px rgba(255, 75, 75, 0.7);
+      }
+    }
+
+    @keyframes pulse-green {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(33, 195, 84, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 20px rgba(33, 195, 84, 0.7);
+      }
+    }
+
+    .verdict {
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .verdict-fake {
+      color: #ff4b4b;
+    }
+
+    .verdict-real {
+      color: #21c354;
+    }
+
+    .confidence {
+      text-align: center;
+      font-size: 13px;
+      color: #b0c4de;
+      margin-bottom: 10px;
+    }
+
+    .signals {
+      font-size: 12px;
+      color: #c0c8e0;
+    }
+
+    .signal-item {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #4da6ff;
+      font-size: 13px;
+      display: none;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(77, 166, 255, 0.3);
+      border-top-color: #4da6ff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 8px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Open App Button */
+    .open-app {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      padding: 8px;
+      background: rgba(77, 166, 255, 0.15);
+      border: 1px solid rgba(77, 166, 255, 0.3);
+      border-radius: 8px;
+      color: #4da6ff;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .open-app:hover {
+      background: rgba(77, 166, 255, 0.25);
+    }
+
+    .tip {
+      font-size: 11px;
+      color: #8899bb;
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>🛡️ Career Shield</h1>
+    <p>Fake Job Detection — Stay Safe!</p>
+  </div>
+
+  <div class="content">
+
+    <textarea id="jobText" placeholder="Job description yahan paste karo...
+OR 'Grab from Page' click karo!"></textarea>
+
+    <div class="btn-row">
+      <button class="btn-grab" id="grabBtn">📋 Grab from Page</button>
+      <button class="btn-analyze" id="analyzeBtn">🔍 Analyze</button>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div><br>
+      Analyzing job posting...
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <p class="tip">Works on LinkedIn, Naukri, Indeed & more!</p>
+
+    <a class="open-app" href="YOUR_DEPLOYED_URL_HERE" target="_blank">
+      🚀 Open Full Career Shield App
+    </a>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
