@@ -218,15 +218,8 @@ reportlab
 
 ## 👩‍💻 About Me
 
-**Tiyas**
-BCA Student | Passionate about Machine Learning & Web Development
+**Tiya** passionate about cleaning data and find useful insights and integrate machine learning to built projects
+BCA Student 
 
----
-
-## 📄 License
-
-This project is made for educational purposes as part of BCA curriculum.
-
----
 
 *🛡️ Career Shield — Protecting Job Seekers from Scams*
