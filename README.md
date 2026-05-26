@@ -4,9 +4,6 @@
 
 https://fakejobdetection-3dt7xkjkdwqx955xqmre6x.streamlit.app/
 
-## GitHub Repository
-
-https://github.com/tiyasaxena/fake_job_detection
 
 > **Your Shield Against Job Scams**
 
@@ -21,7 +18,7 @@ https://github.com/tiyasaxena/fake_job_detection
 
 ## 📌 About The Project
 
-**Career Shield** is a Machine Learning powered web application built as part of my **BCA Final Year Project**. It analyzes job postings and detects whether they are **REAL or FAKE** — protecting job seekers from online scams.
+**Career Shield** is a Machine Learning powered web application built . It analyzes job postings and detects whether they are **REAL or FAKE** — protecting job seekers from online scams.
 
 With over **17,880 job postings** trained, the model uses a combination of **TF-IDF text features** and **10 numeric signal features** to identify fraudulent job listings with ~98% accuracy.
 
